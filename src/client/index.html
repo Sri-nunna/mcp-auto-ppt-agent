@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MCP PPT Agent Studio</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow bg-glow-a"></div>
+    <div class="bg-glow bg-glow-b"></div>
+
+    <main class="shell">
+      <section class="hero card reveal-up">
+        <p class="kicker">AUTOMATIC PPT GENERATOR</p>
+        <h1>MCP Agent Studio</h1>
+        <p>
+          Generate professional PowerPoint decks for any topic. Every run creates a fresh narrative
+          and updated slide content.
+        </p>
+      </section>
+
+      <section class="layout reveal-up delay-1">
+        <form id="generator-form" class="card form-panel">
+          <h2>Create Presentation</h2>
+
+          <label>
+            Topic
+            <input type="text" id="topic" placeholder="Example: AI in Education" required minlength="3" />
+          </label>
+
+          <label>
+            Target Audience
+            <input type="text" id="audience" placeholder="Example: startup founders" value="general audience" />
+          </label>
+
+          <div class="grid-2">
+            <label>
+              Tone
+              <select id="tone">
+                <option value="professional">Professional</option>
+                <option value="engaging">Engaging</option>
+                <option value="data-driven">Data-Driven</option>
+                <option value="storytelling">Storytelling</option>
+              </select>
+            </label>
+
+            <label>
+              Theme
+              <select id="theme">
+                <option value="corporate">Corporate</option>
+                <option value="creative">Creative</option>
+                <option value="minimal">Minimal</option>
+                <option value="academic">Academic</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Number of Slides: <span id="slides-value">8</span>
+            <input type="range" id="slides" min="5" max="20" value="8" />
+          </label>
+
+          <button id="generate-btn" type="submit">Generate PPT</button>
+        </form>
+
+        <aside class="card status-panel">
+          <h2>Generation Status</h2>
+          <div id="status" class="status idle">Idle - waiting for your topic.</div>
+
+          <div id="result" class="result hidden">
+            <p><strong>File:</strong> <span id="file-name"></span></p>
+            <a id="download-link" class="download-btn" href="#" target="_blank" rel="noreferrer">Download Presentation</a>
+          </div>
+
+          <div class="tips">
+            <h3>Pro Tips</h3>
+            <ul>
+              <li>Use specific topics for stronger content quality.</li>
+              <li>Try different tones for different speaking styles.</li>
+              <li>Regenerate the same topic to get fresh variations.</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
